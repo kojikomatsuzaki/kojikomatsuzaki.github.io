@@ -16,3 +16,13 @@ const projects = [
   { name: 'English Slot', repo: 'english-slot', caption: '日本の中学生向けの英語学習スロットマシン。', page: 'https://kojikomatsuzaki.github.io/english-slot/', updated: '2026-07-21T16:15:04Z', license: '明示なし・再利用条件は要確認', readme: true },
   { name: 'Exercises', repo: 'exercises', caption: '練習用のリポジトリ。現在はファイル未登録です。', updated: '2026-02-02T02:41:23Z', license: '明示なし・再利用条件は要確認', readme: false }
 ];
+
+/* 公開リポジトリの件数に外部サイトを含めないため、別に管理します。 */
+const externalPages = [
+  {
+    name: '茨城県立高校入試｜得点分布と統計用語集',
+    status: '独自集計',
+    caption: '2022～2026年の5教科の得点分布を比較できます。統計用語は図と計算例で解説しています。',
+    page: 'https://ibaraki-score-atlas.kojikomatsuzaki.chatgpt.site/'
+  }
+];

@@ -44,7 +44,8 @@ projectGrid.innerHTML = projects.map(renderProject).join('');
 /* 04. 代表的な公開コンテンツへの入口 */
 const featuredGrid = document.querySelector('#featured-grid');
 if (featuredGrid) {
-  featuredGrid.innerHTML = projects.filter(project => project.featured && project.page).map(project => `
+  const featuredProjects = projects.filter(project => project.featured && project.page);
+  featuredGrid.innerHTML = [...featuredProjects, ...externalPages].map(project => `
     <article class="featured-card">
       <p class="featured-status">${escapeHtml(project.status)}</p>
       <h3>${escapeHtml(project.name)}</h3>
