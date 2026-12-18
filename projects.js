@@ -3,6 +3,7 @@
  * 更新手順は README.md を参照してください。
  */
 const projects = [
+  { name: '茨城県高等学校在学動態・進路統計データベース', repo: 'ibaraki-high-school-statistics', status: '独自集計', featured: true, caption: '茨城県の高校の入学・在学動態・卒業後の進路を、出典を確認しながら年度別・学校別・地域別に探せるデータベース。', page: 'https://kojikomatsuzaki.github.io/ibaraki-high-school-statistics/', updated: '2026-12-18T02:19:42Z', license: 'データ CC BY 4.0／Webコード GPL-3.0-only（適用範囲あり）', readme: true },
   { name: '新荘音頭 デジタルアーカイブ', repo: 'shinso-ondo', status: '公式公開', featured: true, caption: '新荘音頭の音源、歌詞、楽譜、パンフレット、メタデータを保存・公開するデジタルアーカイブ。', page: 'https://kojikomatsuzaki.github.io/shinso-ondo/', updated: '2026-07-30T04:16:06Z', license: 'CC BY-NC-SA 4.0', readme: true },
   { name: '茨城県 風景印地図', repo: 'ibaraki-fukeiin-map', caption: '茨城県の風景印を地図と検索から探せるWebアプリ。', page: 'https://kojikomatsuzaki.github.io/ibaraki-fukeiin-map/', updated: '2026-10-07T17:01:38Z', license: 'MIT / CC BY 4.0（適用範囲あり）', readme: true },
   { name: '那珂市刊行物目次データ', repo: 'naka-city-publications', caption: '那珂市史などの目次を階層構造のまま整理したデータセット。', page: 'https://kojikomatsuzaki.github.io/naka-city-publications/', updated: '2026-08-31T13:58:38Z', license: '未確定・README参照', readme: true },
