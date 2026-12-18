@@ -45,11 +45,15 @@ projectGrid.innerHTML = projects.map(renderProject).join('');
 const featuredGrid = document.querySelector('#featured-grid');
 if (featuredGrid) {
   const featuredProjects = projects.filter(project => project.featured && project.page);
-  featuredGrid.innerHTML = [...featuredProjects, ...externalPages].map(project => `
+  // 明示された優先順を先に置き、残りは登録順を維持する。
+  const featuredItems = [...featuredProjects, ...externalPages]
+    .map((project, index) => ({ project, index }))
+    .sort((a, b) => (a.project.featuredOrder ?? Number.MAX_SAFE_INTEGER) - (b.project.featuredOrder ?? Number.MAX_SAFE_INTEGER) || a.index - b.index);
+  featuredGrid.innerHTML = featuredItems.map(({ project }) => `
     <article class="featured-card">
       <p class="featured-status">${escapeHtml(project.status)}</p>
       <h3>${escapeHtml(project.name)}</h3>
       <p>${escapeHtml(project.caption)}</p>
-      <a href="${escapeHtml(project.page)}">公開ページを見る →</a>
+      <a href="${escapeHtml(project.page)}">${escapeHtml(project.linkLabel || '公開ページを見る')} →</a>
     </article>`).join('');
 }
