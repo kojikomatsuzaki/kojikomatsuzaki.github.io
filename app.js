@@ -17,9 +17,13 @@ function externalLink(url, label) {
 /* ── 03. プロジェクト一覧 ─────────────────────── */
 function renderProject(project) {
   const repositoryUrl = repositoryBaseUrl + project.repo;
-  const updatedDate = new Intl.DateTimeFormat('ja-JP', {
-    timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit'
-  }).format(new Date(project.updated));
+  // コミットがないリポジトリに、架空の更新日を表示しない。
+  const latestCommitDate = project.latestCommitAt
+    ? new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(project.latestCommitAt))
+    : null;
+  const latestCommitDisplay = latestCommitDate
+    ? `<time datetime="${escapeHtml(project.latestCommitAt)}">${latestCommitDate}</time>`
+    : 'コミットなし';
   const links = [externalLink(repositoryUrl, 'リポジトリ')];
   if (project.readme) {
     links.push(externalLink(repositoryUrl + '/blob/main/README.md', 'README.md'));
@@ -31,7 +35,7 @@ function renderProject(project) {
     <p class="repo-name">${escapeHtml(project.repo)}</p>
     <p class="caption">${escapeHtml(project.caption)}</p>
     <dl class="meta">
-      <div><dt>最終更新</dt><dd><time datetime="${escapeHtml(project.updated)}">${updatedDate}</time></dd></div>
+      <div><dt>最終更新（コミット）</dt><dd>${latestCommitDisplay}</dd></div>
       <div><dt>ライセンス・利用条件</dt><dd>${escapeHtml(project.license)}</dd></div>
     </dl>
     <div class="links">${links.join('')}</div>
